@@ -1,0 +1,15 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: nw-mosquitto
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./infra/local/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    container_name: nw-dynamodb
+    command: "-jar DynamoDBLocal.jar -sharedDb -inMemory"
+    ports:
+      - "8000:8000"
